@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pichu-field-companion-v16';
+const CACHE_NAME = 'pichu-field-companion-v17';
 const APP_FILES = [
   './index.html',
   './forest-pichu.html',
