@@ -1,8 +1,8 @@
-const CACHE_NAME = 'pichu-field-companion-v17';
+const CACHE_NAME = 'pichu-field-companion-v18';
 const APP_FILES = [
   './index.html',
   './forest-pichu.html',
-  './forest-bg.webp',
+  './forest-bg.webp', './forest-bg-mobile.webp',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png'

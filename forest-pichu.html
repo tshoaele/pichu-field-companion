@@ -235,7 +235,7 @@ body{background:#e6efdc;color:#21372c}.shell{background:#fbf7ed;border-color:#cf
 <body><main class="shell">
 <header><div class="brand"><b>✦</b> FIELD RECORD 01 <span> / THE CLEARING</span></div><div class="day" id="clock"></div></header>
 <section class="scene" aria-label="A forest clearing with your evolving electric pet">
- <img class="scene-art" src="./forest-bg.webp" alt="" aria-hidden="true">
+ <picture><source media="(max-width:700px)" srcset="./forest-bg-mobile.webp"><img class="scene-art" src="./forest-bg.webp" alt="" aria-hidden="true"></picture>
  <div class="sun"></div><div class="cloud"></div><div class="hill"></div><div class="hill two"></div>
  <div class="tree t1"><div class="trunk"></div><div class="crown"></div></div><div class="tree t2"><div class="trunk"></div><div class="crown"></div></div><div class="tree t3"><div class="trunk"></div><div class="crown"></div></div>
  <div class="ground"></div><div class="grass"></div><div class="log"></div><div class="flowers">✿　✿　✿</div><div class="pond"></div>
@@ -504,7 +504,7 @@ scheduleWildSpot();
 .habit-row.done{opacity:.7}.habit-row.done .habit-name{text-decoration:line-through}.habit-row.done .habit-check{background:#d7ecdd}
 .habit-name{flex:1;min-width:0}
 @media(max-width:700px){body[data-mobile-panel="habits"] .content .panel:not([data-mobile-panel="habits"]){display:none!important}}
-#parcels{display:none!important}@media(max-width:700px){.scene-art{object-position:100% 50%}}.weather{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}.weather:focus-visible{outline:3px solid #f0c768;outline-offset:2px}
+#parcels{display:none!important}@media(max-width:700px){.scene-art{object-position:88% 0;image-rendering:auto}.mobile-hud{top:152px}}.weather{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}.weather:focus-visible{outline:3px solid #f0c768;outline-offset:2px}
 .care-card .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
 .care-card .stats .stat{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:9px 6px;text-align:center;font-size:11px;min-width:0}
 .care-card .stats .stat strong{font-size:18px;line-height:1.1}
