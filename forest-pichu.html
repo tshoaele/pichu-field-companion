@@ -546,8 +546,9 @@ function standalone(){try{return matchMedia('(display-mode: standalone)').matche
 function ask(e){if(e){e.stopPropagation();e.preventDefault()}prevText=chip.textContent.replace('📍 Finding you…',prevText||chip.textContent);asked=true;chip.textContent='📍 Finding you…';clearTimeout(restoreTimer);restoreTimer=setTimeout(()=>{if(chip.textContent==='📍 Finding you…'){chip.textContent=prevText}asked=false},50000);requestLocalWeather()}
 chip.addEventListener('click',ask);
 chip.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')ask(e)});
-new MutationObserver(()=>{if(!asked)return;const t=weatherStatus.textContent||'';if(/Updated just now/.test(t)){asked=false;clearTimeout(restoreTimer);return}
- if(/blocked|could not|timed out|unavailable|cannot|took too long|Couldn|stopped|No location/i.test(t)){asked=false;clearTimeout(restoreTimer);if(chip.textContent==='📍 Finding you…')chip.textContent=prevText;longToast(t+(standalone()?' Tip: installed apps can block location on some phones, so try the same link in your normal browser once.':''))}}).observe(weatherStatus,{childList:true,characterData:true,subtree:true});
+new MutationObserver(()=>{if(!asked)return;const label=weatherButton.textContent||'',t=weatherStatus.textContent||'';
+ if(/Refresh local weather/.test(label)||/Updated just now/.test(t)){asked=false;clearTimeout(restoreTimer);return}
+ if(!weatherButton.disabled&&/Try location again|Open in your browser/.test(label)){asked=false;clearTimeout(restoreTimer);if(chip.textContent==='📍 Finding you…')chip.textContent=prevText;longToast(t+(standalone()?' Tip: installed apps can block location on some phones, so try the same link in your normal browser once.':''))}}).observe(weatherButton,{childList:true,characterData:true,subtree:true});
 async function autoRefresh(){try{if(!navigator.permissions||!navigator.geolocation)return;const p=await navigator.permissions.query({name:'geolocation'});if(p.state!=='granted')return;let last=0;try{last=Number(JSON.parse(localStorage.sparkWeather||'{}').updatedAt)||0}catch{}if(Date.now()-last>30*60000)requestLocalWeather()}catch{}}
 autoRefresh();document.addEventListener('visibilitychange',()=>{if(!document.hidden)autoRefresh()});
 })();
