@@ -578,7 +578,7 @@ function sync(){const walking=pet.classList.contains('walk');
  draw();scheduleIdle()}
 new MutationObserver(sync).observe(pet,{attributes:true,attributeFilter:['class','data-stage']});
 if(typeof updateUI==='function'){const base=updateUI;updateUI=function(){const r=base.apply(this,arguments);draw();return r}}
-draw();
+draw();scheduleIdle();
 })();
 </script>
 <script id="skiesChipJs">
