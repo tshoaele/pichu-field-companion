@@ -258,7 +258,7 @@ body{background:#e6efdc;color:#21372c}.shell{background:#fbf7ed;border-color:#cf
  <style>@keyframes hop{50%{translate:0 -9px}}.pet.walk{animation:hop .29s ease-in-out infinite}</style>
  <style>.tr{position:absolute;z-index:2;width:48px;height:48px;background:#3f7a4f;border:3px solid #254b3a;border-radius:4px;box-shadow:0 5px 0 #1e4839,inset 9px 9px 0 #5f9a5f;pointer-events:none}</style><i class="tr" style="left:-1%;top:26%"></i><i class="tr" style="left:-1%;top:46%"></i><i class="tr" style="left:-1%;top:64%"></i><i class="tr" style="left:-1%;top:84%"></i><i class="tr" style="right:-1%;top:6%"></i><i class="tr" style="right:-1%;top:22%"></i><i class="tr" style="right:-1%;top:58%"></i><i class="tr" style="right:-1%;top:76%"></i><i class="tr" style="right:-1%;top:90%"></i><i class="tr" style="left:9%;top:92%"></i><i class="tr" style="left:30%;top:93%"></i><i class="tr" style="left:52%;top:93%"></i><i class="tr" style="left:70%;top:93%"></i><i class="tr" style="left:12%;top:-2%"></i><i class="tr" style="left:44%;top:-2%"></i><i class="tr" style="left:60%;top:-2%"></i>
  <div class="title">FIELD 01 &nbsp;·&nbsp; DUSK GROVE</div><div class="weather" id="weather">☀️ &nbsp;Demo skies</div>
- <div id="parcels"></div><div class="pet" id="pet" data-stage="pichu"><div class="tail"></div><i class="tail-orb"></i><i class="arm left"></i><i class="arm right"></i><div class="ear left"></div><div class="ear right"></div><div class="body"><i class="belly"></i></div><div class="head"><i class="eye l"></i><i class="eye r"></i><i class="cheek l"></i><i class="cheek r"></i><span class="mouth">ᴗ</span></div><i class="foot l"></i><i class="foot r"></i><i class="spark s1">✦</i><i class="spark s2">✧</i></div>
+ <div id="parcels"></div><div class="pet" id="pet" data-stage="pichu"><span id="petIdleFx" aria-hidden="true"><i class="idle-eye left"></i><i class="idle-eye right"></i><i class="idle-mouth"></i><i class="idle-hand"></i></span><div class="tail"></div><i class="tail-orb"></i><i class="arm left"></i><i class="arm right"></i><div class="ear left"></div><div class="ear right"></div><div class="body"><i class="belly"></i></div><div class="head"><i class="eye l"></i><i class="eye r"></i><i class="cheek l"></i><i class="cheek r"></i><span class="mouth">ᴗ</span></div><i class="foot l"></i><i class="foot r"></i><i class="spark s1">✦</i><i class="spark s2">✧</i></div>
  <button class="sleep-z" id="sleepZzz" type="button" aria-label="Pichu is asleep. Tap to wake him early.">Z z</button><div class="speech" id="speech">Pika! A parcel for the clearing!</div>
 </section>
 <section class="content">
@@ -328,19 +328,19 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 }
 const HABITS=[
 {k:'blog',name:'the blog',label:'BLOG',icon:'🍄',line:'The blog is gathering dust.'},
-{k:'book',name:'your book',label:'BOOK',icon:'🍎',line:'Your book will not write itself, you know.'},
-{k:'reading',name:'reading',label:'READING',icon:'🍇',line:'Not one page read today. Just saying.'},
-{k:'meditation',name:'meditation',label:'MEDITATE',icon:'🌼',line:'A few quiet minutes would do us both good.'},
-{k:'visualization',name:'visualization',label:'VISUALIZE',icon:'🌠',line:'Your vision is waiting for a proper look.'},
-{k:'journaling',name:'journaling',label:'JOURNAL',icon:'🍂',line:'The journal is feeling ignored.'},
-{k:'x',name:'X',label:'X',icon:'🗿',line:'X has not been checked today.'},
-{k:'threads',name:'Threads',label:'THREADS',icon:'🌳',line:'Your Threads followers are waiting.'},
-{k:'pinterest',name:'Pinterest',label:'PINTEREST',icon:'🍓',line:'Pinterest needs a fresh pin.'},
-{k:'instagram',name:'Instagram',label:'INSTAGRAM',icon:'🌸',line:'Instagram is feeling lonely.'},
-{k:'exercise',name:'exercise',label:'EXERCISE',icon:'🌰',line:'My legs say a walk is overdue.'}];
+{k:'book',name:'your book',label:'BOOK',icon:'📘',line:'Your book will not write itself, you know.'},
+{k:'reading',name:'reading',label:'READING',icon:'📖',line:'Not one page read today. Just saying.'},
+{k:'meditation',name:'meditation',label:'MEDITATE',icon:'🪷',line:'A few quiet minutes would do us both good.'},
+{k:'visualization',name:'visualization',label:'VISUALIZE',icon:'✨',line:'Your vision is waiting for a proper look.'},
+{k:'journaling',name:'journaling',label:'JOURNAL',icon:'📝',line:'The journal is feeling ignored.'},
+{k:'x',name:'X',label:'X',icon:'𝕏',line:'X has not been checked today.'},
+{k:'threads',name:'Threads',label:'THREADS',icon:'🧵',line:'Your Threads followers are waiting.'},
+{k:'pinterest',name:'Pinterest',label:'PINTEREST',icon:'📌',line:'Pinterest needs a fresh pin.'},
+{k:'instagram',name:'Instagram',label:'INSTAGRAM',icon:'📷',line:'Instagram is feeling lonely.'},
+{k:'exercise',name:'exercise',label:'EXERCISE',icon:'👟',line:'My legs say a walk is overdue.'}];
 let habits=readSaved('sparkHabits',{date:dayStamp(),done:[],paid:[]});
 function habitDay(){if(!habits||!Array.isArray(habits.done)||habits.date!==dayStamp()){habits={date:dayStamp(),done:[],paid:[]};localStorage.setItem('sparkHabits',JSON.stringify(habits))}if(!Array.isArray(habits.paid))habits.paid=[...habits.done]}
-function renderHabits(){habitDay();document.querySelectorAll('.hspot').forEach(b=>{const h=HABITS.find(x=>x.k===b.dataset.habit);if(!h)return;const d=habits.done.includes(h.k);b.textContent=h.icon+' '+h.label+(d?' ✓':'');b.style.opacity=d?'.55':'1'});const list=$('habitList');if(list){list.innerHTML=HABITS.map(h=>{const d=habits.done.includes(h.k);return `<div class="habit-row${d?' done':''}" data-k="${h.k}"><button type="button" class="habit-check" aria-pressed="${d}" aria-label="${h.name}">${d?'✓':''}</button><span class="habit-name">${h.icon} ${h.name}</span></div>`}).join('');$('habitCount').textContent=habits.done.length+' / '+HABITS.length}}
+function renderHabits(){habitDay();document.querySelectorAll('.hspot').forEach(b=>{const h=HABITS.find(x=>x.k===b.dataset.habit);if(!h)return;const d=habits.done.includes(h.k);b.textContent=h.icon+' '+h.label+(d?' ✓':'');b.style.opacity=d?'.55':'1'});const list=$('habitList');if(list){list.innerHTML=HABITS.map(h=>{const d=habits.done.includes(h.k);return `<div class="habit-row${d?' done':''}" data-k="${h.k}"><button type="button" class="habit-check" aria-pressed="${d}" aria-label="${h.name}">${d?'✓':''}</button><span class="habit-icon" aria-hidden="true">${h.icon}</span><span class="habit-name">${h.name}</span></div>`}).join('');$('habitCount').textContent=habits.done.length+' / '+HABITS.length}}
 const cheers=['Done! That felt good.','One more off the list.','Ticked. I am quietly proud.','Nice. Keep going.'];
 function tickHabit(key){habitDay();const h=HABITS.find(x=>x.k===key);if(!h)return;if(habits.done.includes(key)){habits.done=habits.done.filter(x=>x!==key);localStorage.setItem('sparkHabits',JSON.stringify(habits));renderHabits();toast(h.name+' unticked');return}habits.done.push(key);if(!habits.paid.includes(key)){habits.paid.push(key);needs.happy=clamp(needs.happy+10);gainBond(1);saveNeeds()}localStorage.setItem('sparkHabits',JSON.stringify(habits));updateUI();renderHabits();const all=habits.done.length===HABITS.length;message(all?'Everything done today. I am insufferably proud of us.':cheers[Math.floor(Math.random()*cheers.length)]);toast(h.name+' done · '+habits.done.length+' / '+HABITS.length)}
 scene.addEventListener('click',e=>{const b=e.target.closest('.hspot');if(!b)return;e.preventDefault();e.stopImmediatePropagation();habitDay();const key=b.dataset.habit,h=HABITS.find(x=>x.k===key);if(!h)return;if(habits.done.includes(key)){message('Already done today. Nice and tidy!');toast('Already done today · '+h.name);return}clearTimeout(wanderTimer);message('Heading to '+h.name+'!');walkGridTo(parseFloat(b.style.left)+3,parseFloat(b.style.bottom),()=>{tickHabit(key);scheduleWander(5000)})},true);
@@ -492,7 +492,7 @@ scheduleWildSpot();
 #pet{--cp:2px;width:auto!important;height:auto!important;min-width:0!important;min-height:0!important}
 #pet[data-stage],#pet[data-stage="pichu"],#pet[data-stage="pikachu"],#pet[data-stage="raichu"]{--form-scale:1!important}
 #pet[data-stage]{filter:drop-shadow(0 3px 0 #26372c55)}
-#pet>*:not(#petArt){display:none!important}
+#pet>*:not(#petArt):not(#petIdleFx){display:none!important}
 #petArt{display:block;image-rendering:pixelated;image-rendering:crisp-edges;image-rendering:pixelated;pointer-events:none}
 @media(max-width:700px){#pet{--cp:1.75px}}@media(max-width:700px){.hspot[data-habit=journaling]{left:70%!important}.hspot[data-habit=book]{left:70%!important}}#weather{cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent}#weather:focus-visible{outline:2px solid #2f6b49;outline-offset:2px}
 #habitPanel h2 small{font:600 11px 'DM Mono',monospace;color:#65765d;margin-left:6px}
@@ -503,6 +503,38 @@ scheduleWildSpot();
 .habit-row.done{opacity:.7}.habit-row.done .habit-name{text-decoration:line-through}.habit-row.done .habit-check{background:#d7ecdd}
 .habit-name{flex:1;min-width:0}
 @media(max-width:700px){body[data-mobile-panel="habits"] .content .panel:not([data-mobile-panel="habits"]){display:none!important}}
+
+/* Level 2 visual polish: calm idle motion, richer forest lighting, and a consistent habit icon system. */
+.scene .scene-art{filter:saturate(1.08) contrast(1.035);transform:scale(1.012);transform-origin:center}
+.scene:before{background:linear-gradient(180deg,#163b3420 0%,transparent 42%,#142f2833 100%),radial-gradient(ellipse at 50% 48%,transparent 35%,#122b2530 100%)}
+@media(max-width:700px){.scene .scene-art{object-position:center 52%}}
+#petArt{transform-origin:50% 100%;animation:petBreath 4.8s ease-in-out infinite}
+#pet.walk #petArt{animation:none}
+#petIdleFx{position:absolute;inset:0;z-index:5;display:none;pointer-events:none}
+#petIdleFx .idle-eye{position:absolute;top:43%;width:12%;height:2px;background:#2d0e0a;border-radius:1px;opacity:0}
+#petIdleFx .idle-eye.left{left:39%}
+#petIdleFx .idle-eye.right{left:70%}
+#pet.idle-blink #petIdleFx{display:block}
+#pet.idle-blink #petIdleFx .idle-eye{opacity:1}
+#petIdleFx .idle-mouth{display:none;position:absolute;left:55%;top:55%;width:7%;height:6%;border:1px solid #753d1d;border-radius:50%;background:#2d0e0a;box-shadow:0 0 0 1px #f9dda0}
+#pet.idle-yawn #petIdleFx{display:block}
+#pet.idle-yawn #petIdleFx .idle-mouth{display:block;animation:yawnMouth .75s ease-in-out}
+#petIdleFx .idle-hand{display:none;position:absolute;left:72%;top:34%;width:6px;height:6px;background:#f7bc32;border:2px solid #753d1d;box-shadow:2px 2px 0 #f9dda0}
+#pet.idle-scratch #petIdleFx{display:block}
+#pet.idle-scratch #petIdleFx .idle-hand{display:block;animation:scratchHand .78s steps(3,end)}
+#pet.idle-curious #petArt{animation:petCurious .9s ease-in-out}
+@keyframes petBreath{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-1px) scaleY(1.012)}}
+@keyframes petCurious{0%,100%{transform:rotate(0)}35%{transform:rotate(-1.5deg) translateY(-1px)}70%{transform:rotate(1deg)}}
+@keyframes yawnMouth{0%,100%{transform:scale(.65)}45%{transform:scale(1.2)}}
+@keyframes scratchHand{0%{transform:translate(0,8px)}35%{transform:translate(-4px,-3px)}70%{transform:translate(-2px,1px)}100%{transform:translate(0,8px)}}
+@media(prefers-reduced-motion:reduce){#petArt,#pet.idle-curious #petArt{animation:none!important}#petIdleFx *{animation:none!important}}
+.habit-row{gap:9px;padding:7px 9px;border-radius:9px;transition:background .16s,border-color .16s,opacity .16s}
+.habit-icon{display:grid;place-items:center;flex:none;width:30px;height:30px;border:1px solid #d8e4cd;border-radius:8px;background:linear-gradient(145deg,#f2f5e8,#e5ecd9);box-shadow:inset 0 -2px 0 #d2dfc5;font-size:16px;line-height:1}
+.habit-row.done .habit-icon{background:#e6efdc;border-color:#cdddc3;filter:saturate(.7)}
+.hspot{padding:6px 9px;border:1px solid #d5c58f;border-radius:4px;background:#17251ddd;color:#fff0bd;box-shadow:0 2px 0 #16251d66;letter-spacing:.08em}
+.hspot:focus-visible{outline:2px solid #fff0bd;outline-offset:3px}
+@media(max-width:700px){.habit-icon{width:28px;height:28px}.habit-row{padding:6px 8px}}
+
 </style>
 <script id="pixelPetJs">
 (function(){
@@ -526,13 +558,27 @@ function formIndex(){return Math.max(0,Math.min(4,evo))}
  ctx.clearRect(0,0,C,R);
  for(let y=0;y<R;y++)for(let x=0;x<C;x++){const v=g[y][x];if(v>=0){ctx.fillStyle=PAL[v];ctx.fillRect(x,y,1,1)}}
  pet.dataset.form=String(f+1)}
+const idleStates=['idle-blink','idle-yawn','idle-scratch','idle-curious'];
+let idleTimer=null;
+function scheduleIdle(){
+ clearTimeout(idleTimer);
+ if(document.hidden||pet.classList.contains('walk')||pet.classList.contains('sleeping')||idleStates.some(state=>pet.classList.contains(state)))return;
+ if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ idleTimer=setTimeout(()=>{
+  if(document.hidden||pet.classList.contains('walk')||pet.classList.contains('sleeping'))return scheduleIdle();
+  const roll=Math.random(),state=roll<.58?'idle-blink':roll<.76?'idle-curious':roll<.9?'idle-scratch':'idle-yawn';
+  pet.classList.add(state);
+  setTimeout(()=>{pet.classList.remove(state);scheduleIdle()},state==='idle-yawn'?950:state==='idle-scratch'?850:state==='idle-curious'?900:240);
+ },6500+Math.random()*6500);
+}
+document.addEventListener('visibilitychange',scheduleIdle);
 function sync(){const walking=pet.classList.contains('walk');
  if(walking&&!timer){step=0;timer=setInterval(()=>{step++;draw()},150)}
  if(!walking&&timer){clearInterval(timer);timer=null;step=0}
- draw()}
+ draw();scheduleIdle()}
 new MutationObserver(sync).observe(pet,{attributes:true,attributeFilter:['class','data-stage']});
 if(typeof updateUI==='function'){const base=updateUI;updateUI=function(){const r=base.apply(this,arguments);draw();return r}}
-draw();
+draw();scheduleIdle();
 })();
 </script>
 <script id="skiesChipJs">
