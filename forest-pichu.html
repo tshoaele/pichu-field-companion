@@ -826,6 +826,7 @@ autoRefresh();document.addEventListener('visibilitychange',()=>{if(!document.hid
 .rk-complaint{margin:9px 0 0;padding:8px 10px;border-radius:8px;background:#f5f1e4;border:1px solid #e7e1d2;color:#2c4835;font-size:12.5px;line-height:1.4}
 .rk-chip{margin-top:9px;padding:7px 10px;border-radius:8px;background:#eef4e2;border:1px solid #d8e4cd;color:#2c4835;font:700 12px/1.35 system-ui}
 .rk-chip.wilt{background:#f1ece0;border-color:#ddd3bd;color:#7a6a52}
+@media(max-width:700px){.speech{z-index:30;width:max-content;max-width:min(230px,calc(100% - 24px));white-space:normal;overflow-wrap:anywhere;line-height:1.35;text-align:center;transform:none;pointer-events:none}.speech.show{transform:none}}
 @media(prefers-reduced-motion:reduce){.rk-fly,.rk-flower,#rkStorm,#rkStorm:after,.rk-spot,.rk-orb{animation:none!important}.rk-orb{opacity:1}}
 </style>
 <script id="raikaWorldJs">
@@ -913,6 +914,12 @@ function showEvent(type){if(live||!EV[type])return false;const e=EV[type],spot=e
 function maybeSpawn(){if(live||lan||document.hidden||asleep()||(typeof exploring!=='undefined'&&exploring))return;const t=dayStamp();if(S.day.date!==t)S.day={date:t,n:0,last:''};if(S.day.n>=2)return;const lv=levelFor(),h=clockHour(),pool=Object.keys(EV).filter(k=>lv>=EV[k].lvl&&EV[k].ok(h)&&k!==S.day.last);if(!pool.length||Math.random()>.15)return;let r=Math.random()*pool.reduce((a,k)=>a+EV[k].w,0),pick=pool[0];for(const k of pool){r-=EV[k].w;if(r<=0){pick=k;break}}S.day.n++;S.day.last=pick;saveStory();showEvent(pick)}
 function renderChron(){const c=G('rkChron');if(!c)return;c.textContent='Story log: '+Object.keys(EV).map(k=>(S.seen[k]>0?`${EV[k].icon} ×${S.seen[k]}`:'❔')).join('  ')+(Object.keys(EV).some(k=>!S.seen[k])?'  · more to discover as your bond grows.':'')}
 window.raikaStory={force:showEvent};
+
+/* mobile speech bubble: keep it inside the scene, above the pet */
+const isMob=()=>window.matchMedia('(max-width:700px)').matches;
+function placeSpeech(){if(!isMob())return;const b=G('speech'),p=G('pet');if(!b||!p)return;const sb=sc.getBoundingClientRect(),pb=p.getBoundingClientRect(),bb=b.getBoundingClientRect(),pad=10;let left=pb.left+pb.width/2-sb.left-bb.width/2;left=Math.max(pad,Math.min(sb.width-bb.width-pad,left));let top=pb.top-sb.top-bb.height-10;if(top<pad)top=Math.min(sb.height-bb.height-pad,pb.bottom-sb.top+10);b.style.left=left+'px';b.style.top=top+'px';b.style.right='auto';b.style.bottom='auto'}
+{const m0=message;message=function(){const r=m0.apply(this,arguments);if(isMob())requestAnimationFrame(placeSpeech);return r}}
+window.addEventListener('resize',()=>{if(G('speech').classList.contains('show'))placeSpeech()});
 
 /* wiring */
 function renderAll(){renderPatch();renderChip();renderReport()}
