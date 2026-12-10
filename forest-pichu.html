@@ -784,4 +784,144 @@ autoRefresh();document.addEventListener('visibilitychange',()=>{if(!document.hid
   setTimeout(fit,1200);
 })();
 </script>
+<style id="raikaWorldCss">
+#rkPatch{position:absolute;inset:0;z-index:2;pointer-events:none}
+.rk-flower{position:absolute;line-height:1;transform-origin:50% 100%;transition:transform 1.6s ease,filter 1.6s ease;animation:rkSway 4s ease-in-out infinite alternate;animation-delay:var(--sd,0s);filter:drop-shadow(0 2px 0 #1c3a2a66)}
+.rk-flower.wilt{transform:rotate(34deg) scaleY(.78);filter:grayscale(.75) brightness(.82);animation:none}
+@keyframes rkSway{from{rotate:-4deg}to{rotate:4deg}}
+#rkSky{position:absolute;inset:0;z-index:3;pointer-events:none;transition:background 4s linear}
+#rkFlies{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden;opacity:0;transition:opacity 3s}
+#rkFlies.on{opacity:1}
+.rk-fly{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff3a0;box-shadow:0 0 9px 4px #ffe97a88;animation:rkDrift var(--d,6s) ease-in-out infinite alternate,rkBlink var(--b,2.4s) ease-in-out infinite}
+@keyframes rkDrift{to{transform:translate(var(--dx,20px),var(--dy,-16px))}}
+@keyframes rkBlink{0%,100%{opacity:.2}50%{opacity:1}}
+#rkStorm{position:absolute;inset:0;z-index:6;pointer-events:none;opacity:0;transition:opacity 2.5s;background:linear-gradient(rgba(8,12,30,.5),rgba(8,12,30,.3)),repeating-linear-gradient(105deg,transparent 0 7px,rgba(190,210,255,.2) 7px 8px);background-size:auto,26px 26px;animation:rkRain .4s linear infinite}
+#rkStorm.on{opacity:1}
+#rkStorm:after{content:"";position:absolute;inset:0;background:#e8f0ff;opacity:0;animation:rkFlash 5.5s infinite}
+@keyframes rkRain{to{background-position:0 0,-8px 26px}}
+@keyframes rkFlash{0%,88%,100%{opacity:0}90%{opacity:.5}92%{opacity:.05}94%{opacity:.35}97%{opacity:0}}
+.rk-spot{position:absolute;z-index:8;transform:translateX(-50%);display:grid;justify-items:center;gap:3px;padding:0;border:0;background:none;cursor:pointer;animation:rkPulse 1.8s ease-in-out infinite;touch-action:manipulation}
+.rk-spot span{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:radial-gradient(#fff6c4,#f4c95d 60%,#c9873a);box-shadow:0 0 18px 6px #ffd96a88;font-size:22px;line-height:1}
+.rk-spot b{font:800 9px 'DM Mono',monospace;letter-spacing:.1em;color:#fff4cf;background:#111b28d9;border:1px dashed #ffd96a;padding:3px 6px;border-radius:3px;white-space:nowrap}
+@keyframes rkPulse{50%{translate:0 -4px;filter:brightness(1.15)}}
+.rk-lore{position:absolute;z-index:9;left:50%;bottom:44px;transform:translateX(-50%);width:min(440px,calc(100% - 28px));padding:9px 12px;border:1px solid #f1d58c88;border-radius:8px;background:#17251df0;color:#f8edce;font:600 12px/1.4 system-ui,sans-serif;text-align:center;pointer-events:none;animation:rkLore 8s ease forwards}
+@keyframes rkLore{0%{opacity:0}8%,88%{opacity:1}100%{opacity:0}}
+#rkLanternBtn{position:absolute;right:9px;bottom:9px;z-index:8;padding:6px 9px;border:1px solid #f4d58a88;border-radius:6px;background:#111d2cdb;color:#f7e4bc;font:800 10px 'DM Mono',monospace;letter-spacing:.08em;cursor:pointer;touch-action:manipulation}
+#rkDark{position:absolute;inset:0;z-index:9;background:radial-gradient(ellipse at 50% 55%,rgba(6,10,28,.82),rgba(2,4,14,.95));cursor:default;touch-action:manipulation;overflow:hidden}
+.rk-hud{position:absolute;top:8px;left:8px;right:8px;display:flex;gap:10px;align-items:center;color:#ffe9a8;font:800 12px 'DM Mono',monospace}
+.rk-hud span:nth-child(2){margin-left:auto}
+.rk-x{width:30px;height:30px;border:1px solid #ffe9a866;border-radius:6px;background:#0008;color:#ffe9a8;font:700 18px/1 system-ui;cursor:pointer}
+.rk-tip{position:absolute;left:0;right:0;bottom:14px;text-align:center;color:#ffe9a8bb;font:700 11px system-ui}
+.rk-orb{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border:0;border-radius:50%;background:radial-gradient(#fffbe0 0 18%,#ffd45e 45%,#ffb02e00 72%);box-shadow:0 0 22px 10px #ffd45e77;cursor:pointer;padding:0;animation:rkOrb 1.5s ease forwards;touch-action:manipulation}
+.rk-orb.pop{animation:rkPop .25s ease forwards;pointer-events:none}
+@keyframes rkOrb{0%{opacity:0;transform:scale(.4)}20%{opacity:1;transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:scale(.8)}}
+@keyframes rkPop{to{opacity:0;transform:scale(1.7)}}
+.rk-end{position:absolute;inset:0;display:grid;place-items:center;padding:20px;text-align:center;color:#ffe9a8;font:700 14px/1.5 system-ui;background:#02040ecc}
+#rkReport h2 small{font:600 11px 'DM Mono',monospace;color:#65765d;margin-left:6px}
+.rk-row{display:grid;grid-template-columns:92px 1fr 32px;gap:8px;align-items:center;margin:5px 0;font-size:12px;color:#2c4835}
+.rk-bar{height:8px;border-radius:5px;background:#e6e1cf;overflow:hidden}
+.rk-bar i{display:block;height:100%;background:#4f8f6b;border-radius:5px}
+.rk-row.worst .rk-bar i{background:#c9733f}.rk-row.worst{font-weight:800}
+.rk-row em{font-style:normal;font-size:11px;color:#718276;text-align:right}
+.rk-complaint{margin:9px 0 0;padding:8px 10px;border-radius:8px;background:#f5f1e4;border:1px solid #e7e1d2;color:#2c4835;font-size:12.5px;line-height:1.4}
+.rk-chip{margin-top:9px;padding:7px 10px;border-radius:8px;background:#eef4e2;border:1px solid #d8e4cd;color:#2c4835;font:700 12px/1.35 system-ui}
+.rk-chip.wilt{background:#f1ece0;border-color:#ddd3bd;color:#7a6a52}
+@media(prefers-reduced-motion:reduce){.rk-fly,.rk-flower,#rkStorm,#rkStorm:after,.rk-spot,.rk-orb{animation:none!important}.rk-orb{opacity:1}}
+</style>
+<script id="raikaWorldJs">
+(function(){
+const sc=document.querySelector('.scene');if(!sc)return;
+const G=id=>document.getElementById(id);
+const rd=(k,f)=>{try{const v=JSON.parse(localStorage.getItem(k));return v&&typeof v==='object'?v:f}catch{return f}};
+const wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const nm=()=>stages[evo];
+const el=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e};
+const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+const dnum=s=>{const[a,b,c]=String(s).split('-').map(Number);return Math.round(Date.UTC(a,b-1,c)/86400000)};
+const fmtDay=n=>new Date(n*86400000).toISOString().slice(0,10);
+const clockHour=()=>{try{const p=new Intl.DateTimeFormat('en-GB',{timeZone:locationTimeZone,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());const g=t=>Number(p.find(x=>x.type===t).value);return g('hour')+g('minute')/60}catch{const d=new Date();return d.getHours()+d.getMinutes()/60}};
+
+/* 1. Day and night: sky tint plus fireflies from the local clock */
+const SKY=[[0,[10,18,52,.55]],[5,[14,22,60,.5]],[6,[255,140,110,.3]],[7.5,[255,190,140,.14]],[9,[255,230,180,0]],[16.5,[255,200,120,0]],[18,[255,130,50,.24]],[19.5,[110,50,110,.38]],[21,[14,22,60,.5]],[24,[10,18,52,.55]]];
+function skyAt(h){for(let i=1;i<SKY.length;i++){if(h<=SKY[i][0]){const A=SKY[i-1][1],B=SKY[i][1],t=(h-SKY[i-1][0])/((SKY[i][0]-SKY[i-1][0])||1);return A.map((v,j)=>v+(B[j]-v)*t)}}return SKY[SKY.length-1][1]}
+const patch=el('div');patch.id='rkPatch';sc.append(patch);
+const sky=el('div');sky.id='rkSky';sc.append(sky);
+const flies=el('div');flies.id='rkFlies';
+for(let i=0;i<14;i++){const f=el('i','rk-fly');f.style.left=(8+rnd(i+1)*84)+'%';f.style.top=(30+rnd(i+40)*55)+'%';f.style.setProperty('--d',(5+rnd(i+80)*5)+'s');f.style.setProperty('--b',(1.8+rnd(i+120)*2.2)+'s');f.style.setProperty('--dx',(rnd(i+160)*50-25)+'px');f.style.setProperty('--dy',(-8-rnd(i+200)*28)+'px');f.style.animationDelay=(-rnd(i+240)*6)+'s,'+(-rnd(i+280)*3)+'s';flies.append(f)}
+sc.append(flies);
+const storm=el('div');storm.id='rkStorm';sc.append(storm);
+function paintSky(){const h=clockHour(),[r,g,b,a]=skyAt(h),c=al=>`rgba(${r|0},${g|0},${b|0},${al.toFixed(3)})`;sky.style.background=`linear-gradient(180deg,${c(a)} 0%,${c(a*.75)} 100%)`;const night=h>=17.75||h<6.25;flies.classList.toggle('on',night&&!sc.classList.contains('rainy'))}
+
+/* 2. Bloom streak and flower patch */
+let streak=Object.assign({n:0,best:0,last:'',wilt:false,ghost:0,checked:''},rd('raikaStreak',{}));
+const saveStreak=()=>wr('raikaStreak',streak);
+function streakCheck(){const today=dayStamp();if(streak.checked===today)return;if(streak.last&&streak.n>0){const gap=dnum(today)-dnum(streak.last);if(gap>=2){streak.ghost=streak.n;for(let i=0;i<gap-1&&streak.n>0;i++)streak.n=Math.floor(streak.n/2);streak.wilt=true}}streak.checked=today;saveStreak()}
+function streakFull(){habitDay();if(!HABITS.length||!HABITS.every(h=>habits.done.includes(h.k)))return false;if(streak.last===dayStamp())return false;streakCheck();streak.n+=1;streak.best=Math.max(streak.best,streak.n);streak.last=dayStamp();streak.wilt=false;streak.ghost=0;saveStreak();return true}
+const FLOWERS=['🌼','🌸','🌷','🌻','🌺','🌼','🌸'];
+function renderPatch(){const wilt=streak.wilt&&streak.ghost>0,n=Math.min(24,wilt?streak.ghost:streak.n);patch.innerHTML='';if(!n&&!wilt){const s=el('span','rk-flower','🌱');s.style.cssText='left:44%;top:83%;font-size:16px';patch.append(s);return}for(let i=0;i<n;i++){const f=el('span','rk-flower'+(wilt?' wilt':''),FLOWERS[i%FLOWERS.length]);f.style.left=(30+rnd(i+3)*32)+'%';f.style.top=(77+rnd(i+9)*10)+'%';f.style.fontSize=(15+Math.floor(rnd(i+17)*7))+'px';f.style.setProperty('--sd',(-rnd(i+23)*4)+'s');patch.append(f)}}
+const chip=el('div','rk-chip');G('habitList').insertAdjacentElement('afterend',chip);
+function renderChip(){const t=HABITS.length;chip.classList.toggle('wilt',!!streak.wilt);chip.textContent=streak.wilt?`🥀 The flower patch is wilting. Finish all ${t} habits to bring it back. Best streak: ${streak.best}.`:`🌼 Bloom streak: ${streak.n} ${streak.n===1?'day':'days'} · best ${streak.best}. Finish all ${t} habits each day to grow the patch.`}
+
+/* 3. Weekly report card */
+let hist=rd('raikaHist',{});
+function recordToday(){habitDay();hist[dayStamp()]=habits.done.filter(k=>HABITS.some(h=>h.k===k));const keys=Object.keys(hist).sort();while(keys.length>30)delete hist[keys.shift()];wr('raikaHist',hist)}
+const COMPLAIN={x:'My X feed has gone quiet. The birds are getting nervous.',threads:'Threads again forgotten. Those threads are collecting dust.',blog:'The blog is empty. I have started naming the cobwebs.',reading:'The book has not moved. Its bookmark is lonely.',exercise:'Barely any exercise. I am small and I still move more than you.',pinterest:'The Pinterest boards are untouched. The pins are going stale.',visualization:'The crystal stays dark. Nobody has pictured anything lately.',journaling:'The journal is blank. I have nothing to gossip about.'};
+const hashS=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
+const panel=el('div','panel');panel.id='rkReport';panel.dataset.mobilePanel='daily';G('habitPanel').insertAdjacentElement('afterend',panel);
+function renderReport(){const today=dayStamp(),tn=dnum(today),keys=Object.keys(hist).sort(),start=Math.max(keys.length?dnum(keys[0]):tn,tn-6),days=tn-start+1,counts={};HABITS.forEach(h=>counts[h.k]=0);for(let d=start;d<=tn;d++)(hist[fmtDay(d)]||[]).forEach(k=>{if(k in counts)counts[k]++});const total=Object.values(counts).reduce((a,b)=>a+b,0),pct=HABITS.length?total/(HABITS.length*days)*100:0,grade=pct>=85?'A':pct>=70?'B':pct>=50?'C':pct>=30?'D':'E';const min=Math.min(...HABITS.map(h=>counts[h.k])),worstH=HABITS.filter(h=>counts[h.k]===min).sort((a,b)=>hashS(a.k+today)-hashS(b.k+today))[0];const line=!worstH?'':min===days?'I have nothing to complain about. It is unsettling.':(COMPLAIN[worstH.k]||`${worstH.name} keeps getting skipped. I noticed.`);panel.innerHTML=`<h2>${safeHabitText(nm())}'s week <small>grade ${grade} · ${days} ${days===1?'day':'days'} tracked</small></h2>`+HABITS.map(h=>`<div class="rk-row${worstH&&h.k===worstH.k&&min<days?' worst':''}"><span>${safeHabitText(h.name)}</span><div class="rk-bar"><i style="width:${counts[h.k]/days*100}%"></i></div><em>${counts[h.k]}/${days}</em></div>`).join('')+(line?`<p class="rk-complaint">${safeHabitText(nm())}: “${safeHabitText(line)}”</p>`:'')+`<div class="rule" id="rkChron"></div>`;renderChron()}
+
+/* 4. Lantern mini game */
+let lan=null;
+const lbtn=el('button',null,'🏮 LANTERN');lbtn.id='rkLanternBtn';lbtn.type='button';lbtn.setAttribute('aria-label','Play the lantern game');sc.append(lbtn);
+lbtn.addEventListener('click',e=>{e.stopPropagation();startLantern()});
+function startLantern(){if(lan)return;if(asleep()){message('Shh, '+nm()+' is asleep.');return}clearTimeout(wanderTimer);const ov=el('div',null,'<div class="rk-hud"><span>✨ <b id="rkLs">0</b></span><span>⏱ <b id="rkLt">14</b>s</span><button type="button" class="rk-x" aria-label="Leave the lantern game">×</button></div><div class="rk-tip">Tap the glowing lights before they fade</div>');ov.id='rkDark';sc.append(ov);lan={score:0,over:false};const DUR=14000,t0=Date.now();
+  ov.addEventListener('click',e=>{e.stopPropagation();if(e.target.closest('.rk-x'))finish(true)});
+  const spawn=()=>{if(lan.over)return;const o=el('button','rk-orb');o.type='button';o.setAttribute('aria-label','Glowing light');o.style.left=(10+Math.random()*80)+'%';o.style.top=(18+Math.random()*62)+'%';o.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(lan.over||o.classList.contains('pop'))return;lan.score++;G('rkLs').textContent=lan.score;o.classList.add('pop');setTimeout(()=>o.remove(),260)});ov.append(o);setTimeout(()=>o.remove(),1550)};
+  lan.sp=setInterval(spawn,560);spawn();
+  lan.cl=setInterval(()=>{const left=Math.max(0,Math.ceil((DUR-(Date.now()-t0))/1000));const t=G('rkLt');if(t)t.textContent=left;if(Date.now()-t0>=DUR)finish(false)},200);
+  function finish(quit){if(lan.over)return;lan.over=true;clearInterval(lan.sp);clearInterval(lan.cl);const score=lan.score,today=dayStamp(),L=rd('raikaLantern',{date:'',best:0}),first=L.date!==today;L.best=Math.max(L.best||0,score);if(first)L.date=today;wr('raikaLantern',L);ov.querySelectorAll('.rk-orb').forEach(o=>o.remove());
+    let text=`${score} ${score===1?'light':'lights'} caught.`;
+    if(score>0){needs.happy=clamp(needs.happy+Math.min(12,score*2));needs.energy=clamp(needs.energy-3)}
+    const bonus=first&&!quit?(score>=9?2:score>=4?1:0):0;let got=0;if(bonus){const e0=evo,b0=bond;gainBond(bonus);got=evo!==e0?bonus:bond-b0}
+    saveNeeds();updateUI();
+    if(quit&&score===0){ov.remove();lan=null;scheduleWander(3000);return}
+    text+=first?(bonus?(got>0?` Bonus bond +${got}.`:' Bond is full for now.'):' Catch 4 or more for bonus bond.'):' Bonus bond is once a day, this one was for fun.';
+    ov.append(el('div','rk-end',text));setTimeout(()=>{ov.remove();lan=null;scheduleWander(3000)},2200)}
+}
+
+/* 5. Hidden story layer */
+const EV={
+ merchant:{icon:'🧳',label:'MERCHANT',lvl:4,w:3,ok:h=>h>=8&&h<19,x:34,b:32,dur:80000,intro:'A travelling merchant has set up near the clearing.'},
+ storm:{icon:'⚡',label:'STORM SPARK',lvl:6,w:2,ok:h=>h>=17||h<6,x:76,b:40,dur:60000,intro:'Thunder rolls in. Something is crackling in the clearing.'},
+ spirit:{icon:'🦊',label:'MOON SPIRIT',lvl:9,w:2,ok:h=>h>=20||h<5,x:50,b:50,dur:70000,intro:'A pale light drifts between the trees.'},
+ star:{icon:'🌠',label:'FALLING STAR',lvl:17,w:1,ok:h=>h>=20||h<5,x:64,b:44,dur:50000,intro:'A star is falling very slowly over the grove.'}};
+const LORE={
+ merchant:[n=>`The merchant nods. “Thunder-folk keep to this grove. I trade in what they leave behind.”`,n=>`“This grove was a shrine once,” the merchant says. “The storms still visit.”`,n=>`“Strong bonds change the weather here,” he mutters. “Mind ${n}.”`,n=>`“Last trip this year. Keep the clearing lit, ${n}.”`],
+ storm:[n=>`${n}'s fur lifts and crackles as the storm leans in.`,n=>`Thunder answers ${n} from far away. They answer back.`,n=>`The storm bends around ${n}, as if it knows the name.`],
+ spirit:[n=>`A pale fox watches from the tree line, bows to ${n}, and fades.`,n=>`The fox leaves a petal that glows like a small moon.`,n=>`“The grove remembers who stayed,” whispers the fox.`],
+ star:[n=>`The star lands softly. ${n} makes a wish and will not say what it was.`,n=>`Another star. The sky is paying attention to ${n}.`]};
+const FINDS={merchant:['Silver bell','Pressed clover','Tin whistle','Amber bead','Folded map'],storm:['Storm shard'],spirit:['Moon petal'],star:['Star fragment']};
+let S=Object.assign({seen:{},day:{date:'',n:0,last:''}},rd('raikaStory',{}));
+const saveStory=()=>wr('raikaStory',S);
+let live=null;
+function showLore(text){const l=el('div','rk-lore');l.textContent=text;sc.append(l);setTimeout(()=>l.remove(),8200)}
+function endEvent(claimed){if(!live)return;clearTimeout(live.timer);live.spot.remove();if(live.type==='storm')storm.classList.remove('on');if(!claimed)message(live.type==='storm'?'The storm passes.':'The '+EV[live.type].label.toLowerCase()+' slips away.');live=null}
+function reward(type){S.seen[type]=(S.seen[type]||0)+1;saveStory();const first=S.seen[type]===1,lines=LORE[type],find=FINDS[type][Math.floor(Math.random()*FINDS[type].length)];showLore(lines[(S.seen[type]-1)%lines.length](nm()));wildFinds[find]=(wildFinds[find]||0)+1;try{localStorage.setItem('sparkWildFinds',JSON.stringify(wildFinds))}catch{}
+  needs.happy=clamp(needs.happy+(type==='star'?20:type==='spirit'?15:12));if(type==='storm')needs.energy=clamp(needs.energy+25);gainBond(type==='star'?2:1);saveNeeds();updateUI();renderFieldLog();renderChron();toast(first?`New story event: ${find} added to the field log.`:`${find} added to the field log.`)}
+function showEvent(type){if(live||!EV[type])return false;const e=EV[type],spot=el('button','rk-spot',`<span>${e.icon}</span><b>${e.label}</b>`);spot.type='button';spot.style.left=e.x+'%';spot.style.bottom=e.b+'%';sc.append(spot);if(type==='storm')storm.classList.add('on');live={type,spot,claimed:false,timer:setTimeout(()=>endEvent(false),e.dur)};message(e.intro);
+  spot.addEventListener('click',ev=>{ev.stopPropagation();if(!live||live.claimed)return;if(typeof exploring!=='undefined'&&exploring){message('Let '+nm()+' finish exploring first.');return}live.claimed=true;clearTimeout(wanderTimer);message(nm()+' is on the way!');walkGridTo(e.x,e.b,()=>{if(live&&live.type===type){reward(type);endEvent(true)}scheduleWander(5000)})});return true}
+function maybeSpawn(){if(live||lan||document.hidden||asleep()||(typeof exploring!=='undefined'&&exploring))return;const t=dayStamp();if(S.day.date!==t)S.day={date:t,n:0,last:''};if(S.day.n>=2)return;const lv=levelFor(),h=clockHour(),pool=Object.keys(EV).filter(k=>lv>=EV[k].lvl&&EV[k].ok(h)&&k!==S.day.last);if(!pool.length||Math.random()>.15)return;let r=Math.random()*pool.reduce((a,k)=>a+EV[k].w,0),pick=pool[0];for(const k of pool){r-=EV[k].w;if(r<=0){pick=k;break}}S.day.n++;S.day.last=pick;saveStory();showEvent(pick)}
+function renderChron(){const c=G('rkChron');if(!c)return;c.textContent='Story log: '+Object.keys(EV).map(k=>(S.seen[k]>0?`${EV[k].icon} ×${S.seen[k]}`:'❔')).join('  ')+(Object.keys(EV).some(k=>!S.seen[k])?'  · more to discover as your bond grows.':'')}
+window.raikaStory={force:showEvent};
+
+/* wiring */
+function renderAll(){renderPatch();renderChip();renderReport()}
+if(typeof tickHabit==='function'){const orig=tickHabit;tickHabit=function(){const r=orig.apply(this,arguments);try{recordToday();const bloomed=streakFull();renderAll();if(bloomed){const f=streak.n;toast(`Bloom streak: ${f} ${f===1?'day':'days'}`);setTimeout(()=>message('A new flower blooms in the clearing!'),700)}}catch(err){console.error(err)}return r}}
+G('reset').addEventListener('click',()=>{['raikaStreak','raikaHist','raikaStory','raikaLantern'].forEach(k=>{try{localStorage.removeItem(k)}catch{}});streak={n:0,best:0,last:'',wilt:false,ghost:0,checked:dayStamp()};hist={};S={seen:{},day:{date:'',n:0,last:''}};if(live)endEvent(true);recordToday();renderAll()});
+streakCheck();recordToday();streakFull();paintSky();renderAll();
+setInterval(()=>{paintSky();streakCheck();recordToday();streakFull();renderAll()},30000);
+setInterval(maybeSpawn,40000);
+try{const q=new URLSearchParams(location.search).get('event');if(q&&EV[q])setTimeout(()=>showEvent(q),2500)}catch{}
+})();
+</script>
 </body></html>
