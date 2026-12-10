@@ -483,7 +483,7 @@ scheduleWildSpot();
  const cards=[careCard,...sideCards],keys=['care','daily','collection','more','inbox','more'];
  cards.forEach((card,index)=>{if(card)card.dataset.mobilePanel=keys[index]});
  const more=document.getElementById('mobileMore'),close=document.querySelector('.mobile-close');
- const header=document.querySelector('header'),careCard=content.querySelector(':scope > .care-card'),desktopCare=window.matchMedia('(min-width:701px)');
+ const header=document.querySelector('header'),desktopCare=window.matchMedia('(min-width:701px)');
  const placeCareCard=()=>{if(desktopCare.matches){if(careCard.parentElement!==header)header.insertBefore(careCard,more)}else if(careCard.parentElement!==content){content.insertBefore(careCard,content.querySelector('.side'))}};
  placeCareCard();desktopCare.addEventListener('change',placeCareCard);
  const choose=key=>{body.dataset.mobilePanel=key;document.querySelectorAll('.mobile-panel-tabs [data-panel]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.panel===key)))};
