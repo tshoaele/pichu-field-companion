@@ -827,6 +827,8 @@ autoRefresh();document.addEventListener('visibilitychange',()=>{if(!document.hid
 .rk-chip{margin-top:9px;padding:7px 10px;border-radius:8px;background:#eef4e2;border:1px solid #d8e4cd;color:#2c4835;font:700 12px/1.35 system-ui}
 .rk-chip.wilt{background:#f1ece0;border-color:#ddd3bd;color:#7a6a52}
 @media(max-width:700px){.speech{z-index:30;width:max-content;max-width:min(230px,calc(100% - 24px));white-space:normal;overflow-wrap:anywhere;line-height:1.35;text-align:center;transform:none;pointer-events:none}.speech.show{transform:none}}
+/* inbox hidden on request */
+.mobile-panel-tabs [data-panel="inbox"],.panel[data-mobile-panel="inbox"],#parcels,#inboxBadge{display:none!important}
 @media(prefers-reduced-motion:reduce){.rk-fly,.rk-flower,#rkStorm,#rkStorm:after,.rk-spot,.rk-orb{animation:none!important}.rk-orb{opacity:1}}
 </style>
 <script id="raikaWorldJs">
