@@ -737,4 +737,46 @@ autoRefresh();document.addEventListener('visibilitychange',()=>{if(!document.hid
   .scene{min-height:480px}
 }
 </style>
+ <style id="scene-fit-css">
+@media(min-width:701px){
+  .shell{background:#35603a}
+  .shell .scene{flex:none!important;align-self:center;min-height:0!important;max-height:none!important}
+  .shell .scene .scene-art{object-fit:cover!important;object-position:center center!important;transform:none!important}
+}
+</style>
+<script id="scene-fit-js">
+(function(){
+  var sc=document.querySelector('.scene');
+  if(!sc)return;
+  var art=sc.querySelector('.scene-art');
+  var shell=sc.parentElement;
+  function fit(){
+    if(!window.matchMedia('(min-width:701px)').matches){
+      sc.style.width='';sc.style.height='';
+      return;
+    }
+    var ar=(art&&art.naturalWidth&&art.naturalHeight)?art.naturalWidth/art.naturalHeight:1.5;
+    var usedH=0;
+    for(var i=0;i<shell.children.length;i++){
+      var c=shell.children[i];
+      if(c===sc)continue;
+      var pos=getComputedStyle(c).position;
+      if(pos==='fixed'||pos==='absolute')continue;
+      usedH+=c.offsetHeight;
+    }
+    var availW=shell.clientWidth;
+    var availH=Math.max(240,shell.clientHeight-usedH);
+    var w=Math.min(availW,availH*ar);
+    sc.style.width=Math.floor(w)+'px';
+    sc.style.height=Math.floor(w/ar)+'px';
+  }
+  if(art){art.addEventListener('load',fit);}
+  window.addEventListener('resize',fit);
+  window.addEventListener('orientationchange',fit);
+  window.addEventListener('load',fit);
+  fit();
+  setTimeout(fit,300);
+  setTimeout(fit,1200);
+})();
+</script>
 </body></html>
