@@ -483,6 +483,9 @@ scheduleWildSpot();
  const cards=[careCard,...sideCards],keys=['care','daily','collection','more','inbox','more'];
  cards.forEach((card,index)=>{if(card)card.dataset.mobilePanel=keys[index]});
  const more=document.getElementById('mobileMore'),close=document.querySelector('.mobile-close');
+ const header=document.querySelector('header'),desktopCare=window.matchMedia('(min-width:701px)');
+ const placeCareCard=()=>{if(desktopCare.matches){if(careCard.parentElement!==header)header.insertBefore(careCard,more)}else if(careCard.parentElement!==content){content.insertBefore(careCard,content.querySelector('.side'))}};
+ placeCareCard();desktopCare.addEventListener('change',placeCareCard);
  const choose=key=>{body.dataset.mobilePanel=key;document.querySelectorAll('.mobile-panel-tabs [data-panel]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.panel===key)))};
  more.addEventListener('click',()=>{const open=!body.classList.contains('mobile-tools-open');body.classList.toggle('mobile-tools-open',open);more.setAttribute('aria-expanded',String(open));if(open)choose('daily')});
  close.addEventListener('click',()=>{body.classList.remove('mobile-tools-open');more.setAttribute('aria-expanded','false')});
@@ -685,6 +688,37 @@ autoRefresh();document.addEventListener('visibilitychange',()=>{if(!document.hid
   .speech{z-index:30;width:max-content;max-width:min(250px,calc(100% - 24px));padding:9px 12px;white-space:normal;overflow-wrap:anywhere;line-height:1.35;text-align:center;border-radius:11px;transform:none;transition:opacity .2s;pointer-events:none}
   .speech.show{transform:none}
   .toast{z-index:100;max-width:min(420px,calc(100vw - 32px));padding:11px 16px;line-height:1.35;text-align:center;white-space:normal;overflow-wrap:anywhere;border-radius:10px}
+  header{display:grid;grid-template-columns:minmax(185px,auto) minmax(0,1fr) auto auto;align-items:center;gap:9px;padding:5px 12px}
+  header>.brand{grid-column:1;max-width:none;white-space:nowrap;font-size:10px;letter-spacing:.14em}
+  header>.care-card{grid-column:2;min-width:0;width:100%;max-width:none;margin:0;padding:3px 7px;display:grid;grid-template-columns:minmax(85px,.65fr) minmax(105px,1fr) auto;grid-template-areas:"heading needs actions";align-items:center;gap:5px;background:#fbf3dc;border:1px solid #8a6a43;border-radius:5px;box-shadow:inset 0 0 0 1px #e8d4a2}
+  header .care-heading{grid-area:heading;min-width:0;gap:4px}
+  header .care-heading h2{margin:0;font-size:9px;line-height:1.1;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  header .care-heading .temperament,header .care-card .statusline,header .care-progress{display:none}
+  header .care-level{padding:2px 4px;font-size:8px;white-space:nowrap}
+  header .needs{grid-area:needs;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:0}
+  header .need{min-width:0;padding:3px 4px;border:0;background:#f1ead5}
+  header .need label{display:block;font-size:7px;line-height:1.1;white-space:nowrap}
+  header .needbar{height:3px;margin-top:3px}
+  header .actions{grid-area:actions;display:flex;gap:3px;margin:0}
+  header .actions .btn{width:25px;min-width:25px;height:25px;min-height:25px;padding:0;font-size:0;line-height:1;white-space:nowrap}
+  header .actions .btn:before{font-size:12px}
+  header #berry:before{content:"🍓"}header #play:before{content:"⚡"}header #careButton:before{content:"♡"}header #rest:before{content:"☾"}
+  header .care-card .note,header .care-card .sr-only{display:none}
+  header #mobileMore{grid-column:3;order:initial;margin:0;padding:6px 9px}
+  header>.day{grid-column:4;order:initial;font-size:9px}
+  .content{padding:0;background:transparent;gap:0}
+  .content>.care-card{display:none}
+  @media(min-width:701px) and (max-width:900px){
+    header{grid-template-columns:minmax(145px,auto) minmax(0,1fr) auto auto;gap:6px;padding-inline:8px}
+    header>.brand{font-size:8px;letter-spacing:.09em}
+    header>.care-card{grid-template-columns:minmax(68px,.55fr) minmax(90px,1fr) auto;gap:3px;padding:3px 4px}
+    header .need{padding:3px 2px}
+    header .need label{font-size:6px}
+    header .actions{gap:2px}
+    header .actions .btn{width:22px;min-width:22px;height:23px;min-height:23px}
+    header #mobileMore{padding:5px 6px;font-size:9px}
+    header>.day{font-size:8px}
+  }
 }
 @media(min-width:701px) and (max-width:900px){
   .content>.care-card{grid-template-columns:minmax(120px,1fr) minmax(180px,1.4fr) minmax(190px,1.4fr);grid-template-areas:"heading needs actions" "status progress actions";gap:4px 8px}
