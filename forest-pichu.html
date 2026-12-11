@@ -973,4 +973,20 @@ try{const q=new URLSearchParams(location.search).get('event');if(q&&EV[q])setTim
  document.addEventListener('visibilitychange',function(){if(!document.hidden){normalise();render(-1)}});
 })();
 </script>
+<style id="more-panel-center">
+@media(min-width:701px){
+ body.mobile-tools-open .content{position:fixed!important;top:7vh!important;bottom:auto!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:min(760px,calc(100vw - 24px))!important;max-width:none!important;height:auto!important;max-height:86vh!important;overflow:auto!important}
+}
+</style>
+<script id="more-panel-close">
+(function(){
+ var body=document.body,more=document.getElementById('mobileMore');
+ function closeMore(){body.classList.remove('mobile-tools-open');if(more)more.setAttribute('aria-expanded','false')}
+ document.addEventListener('click',function(e){
+  if(!body.classList.contains('mobile-tools-open'))return;
+  if(e.target.closest('.content,#mobileMore'))return;
+  closeMore();
+ });
+})();
+</script>
 </body></html>
