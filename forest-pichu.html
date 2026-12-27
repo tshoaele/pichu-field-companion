@@ -751,6 +751,15 @@ autoRefresh();document.addEventListener('visibilitychange',()=>{if(!document.hid
   var art=sc.querySelector('.scene-art');
   var shell=sc.parentElement;
   function fit(){
+    if(window.matchMedia('(min-width:1000px)').matches){
+      var head=shell.querySelector(':scope > header'),r=(art&&art.naturalWidth)?art.naturalWidth/art.naturalHeight:1.5;
+      var dw=Math.floor(Math.min(Math.min(window.innerWidth-20,1900)-320,Math.max(480,window.innerHeight-24-(head?head.offsetHeight:48))*r));
+      sc.style.width=dw+'px';sc.style.height=Math.floor(dw/r)+'px';
+      shell.style.width=(dw+320)+'px';
+      document.documentElement.style.setProperty('--k',Math.max(1,Math.min(2,dw/650)).toFixed(2));
+      return;
+    }
+    shell.style.width='';
     if(!window.matchMedia('(min-width:701px)').matches){
       sc.style.width='';sc.style.height='';
       return;
@@ -993,4 +1002,35 @@ try{const q=new URLSearchParams(location.search).get('event');if(q&&EV[q])setTim
 .speech{box-sizing:border-box;width:max-content!important;max-width:min(240px,calc(100% - 24px))!important;white-space:normal!important;overflow-wrap:anywhere;text-align:center;line-height:1.35;padding:9px 12px}
 @media(max-width:700px){.speech{max-width:min(200px,calc(100% - 20px))!important;font-size:12px}}
 </style>
+<style id="desk-panel-css">
+#deskPanel{display:none}
+@media(min-width:1000px){
+ body .shell{display:grid;grid-template-columns:auto 320px;grid-template-rows:auto auto;height:auto;min-height:0;align-content:start;background:#f6f0df}
+ body .shell>header{grid-column:1/-1;grid-row:1;grid-template-columns:1fr auto auto}
+ body .shell>header>.brand{grid-column:1}body .shell>header>#mobileMore{grid-column:2}body .shell>header>.day{grid-column:3}
+ body .shell>.scene{grid-column:1;grid-row:2}
+ #deskPanel{display:flex;flex-direction:column;gap:8px;grid-column:2;grid-row:2;height:0;min-height:100%;overflow-y:auto;padding:8px;box-sizing:border-box}
+ #deskPanel>.panel{display:block;flex:none;margin:0;width:100%;box-sizing:border-box}
+ #deskPanel .care-card .note,#deskPanel .sr-only{display:none}
+ .scene .habit-spot{transform:translateX(-50%) scale(var(--k,1))}
+ .scene #pet{transform:translateX(-50%) scale(var(--k,1))}
+ .scene #pet.flip{transform:translateX(-50%) scaleX(-1) scale(var(--k,1))}
+ body{display:flex;flex-direction:column;justify-content:center}
+}
+</style>
+<script id="desk-panel-js">
+(function(){
+ var shell=document.querySelector('.shell'),content=document.querySelector('.content'),header=shell&&shell.querySelector(':scope > header'),habit=document.getElementById('habitPanel'),care=document.querySelector('.care-card'),more=document.getElementById('mobileMore');
+ if(!shell||!content||!header||!habit||!care)return;
+ var panel=document.createElement('aside');panel.id='deskPanel';shell.appendChild(panel);
+ var spot=document.createComment('habits');habit.before(spot);
+ var mq=window.matchMedia('(min-width:1000px)');
+ function place(){
+  if(mq.matches){panel.append(care,habit)}
+  else{spot.after(habit);if(window.matchMedia('(min-width:701px)').matches)header.insertBefore(care,more);else content.insertBefore(care,content.querySelector('.side'))}
+  window.dispatchEvent(new Event('resize'));
+ }
+ mq.addEventListener('change',place);place();
+})();
+</script>
 </body></html>
